@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcar Jogos</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      overflow: hidden; /* evita barra de rolagem */
+    }
+
+    /* Fundo animado com ícones */
+    .background {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .icon {
+      position: absolute;
+      font-size: 32px;
+      opacity: 0.7;
+      animation: float 15s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to { transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    header {
+      background: rgba(255, 111, 97, 0.9);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff6f61;
+    }
+
+    .sports {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .sport {
+      background: #ffe0e0;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .sport:hover {
+      transform: scale(1.1);
+      background: #ffb3b3;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, select, button {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #ff6f61;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    button:hover {
+      background: #e85c50;
+      transform: scale(1.05);
+    }
+
+    .confirmation {
+      margin-top: 20px;
+      padding: 15px;
+      background: #d4edda;
+      color: #155724;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Fundo animado -->
+  <div class="background" id="background"></div>
+
+  <header>🏆 Site de Marcar Jogos</header>
+
+  <div class="container">
+    <h2>Escolha seu esporte</h2>
+    <div class="sports">
+      <div class="sport">🏀 Basquete</div>
+      <div class="sport">⚽ Futebol</div>
+      <div class="sport">🏐 Vôlei</div>
+      <div class="sport">🎾 Tênis</div>
+      <div class="sport">🏓 Ping Pong</div>
+      <div class="sport">🥊 Boxe</div>
+      <div class="sport">🏸 Badminton</div>
+      <div class="sport">🏒 Hóquei</div>
+    </div>
+
+    <h2>Marque seu jogo</h2>
+    <form id="gameForm">
+      <select id="esporte" required>
+        <option value="">Selecione o esporte</option>
+        <option>Basquete</option>
+        <option>Futebol</option>
+        <option>Vôlei</option>
+        <option>Tênis</option>
+        <option>Ping Pong</option>
+        <option>Boxe</option>
+        <option>Badminton</option>
+        <option>Hóquei</option>
+      </select>
+      <input type="text" id="local" placeholder="Local do jogo" required>
+      <input type="date" id="data" required>
+      <input type="time" id="hora" required>
+      <button type="submit">Marcar Jogo</button>
+    </form>
+
+    <div class="confirmation" id="confirmation">
+      ✅ Seu jogo foi marcado com sucesso!
+    </div>
+  </div>
+
+  <script>
+    // Ícones esportivos para o fundo
+    const icons = ["🏀","⚽","🏐","🎾","🏓","🥊","🏸","🏒"];
+    const background = document.getElementById("background");
+
+    // Criar vários ícones animados
+    for(let i=0; i<30; i++){
+      const span = document.createElement("span");
+      span.className = "icon";
+      span.textContent = icons[Math.floor(Math.random()*icons.length)];
+      span.style.left = Math.random()*100 + "vw";
+      span.style.animationDuration = (10 + Math.random()*10) + "s";
+      span.style.fontSize = (24 + Math.random()*20) + "px";
+      background.appendChild(span);
+    }
+
+    // Seleciona esporte ao clicar
+    document.querySelectorAll('.sport').forEach(item => {
+      item.addEventListener('click', () => {
+        document.getElementById('esporte').value = item.textContent.replace(/[^a-zA-ZÀ-ú ]/g, '').trim();
+      });
+    });
+
+    // Confirmação do formulário
+    document.getElementById('gameForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('confirmation').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
